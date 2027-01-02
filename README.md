@@ -57,7 +57,7 @@ Add a `.json` file under `src/content/talks`. Name it so it sorts in the order y
 
 `title`, `event`, `url`, `youtubeId`, and `thumbnail` are required. `date` and `lang` (`th` or `en`) are optional. The home page shows the first six talks in filename order.
 
-The three posts in the repo now are placeholders. Each one is marked with `TODO(placeholder)` and a visible TODO line. Replace them before launch. The booking link is also a placeholder (`mailto:hello@example.com`).
+The three posts in the repo now are placeholders. Each one is marked with `TODO(placeholder)` and a visible TODO line. Replace them before launch.
 
 ## Intentionally deferred
 
