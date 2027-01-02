@@ -2,7 +2,7 @@
 
 Personal site for Kan Ouivirach, published at <https://zkan.github.io>.
 
-The visual system is cream and olive. Tokens live in `src/styles/global.css`, and the pages use those custom properties only. Piazzolla, DM Sans, and IBM Plex Mono are self-hosted with `@fontsource`, so the built pages do not request a third-party font host.
+The visual system is cream and olive. Tokens live in `src/styles/global.css`, and the pages use those custom properties only. IBM Plex Sans Thai and IBM Plex Mono are self-hosted with `@fontsource`, so the built pages do not request a third-party font host. IBM Plex Sans Thai is the face for headings, body, nav, buttons, and the footer. IBM Plex Mono is only for the small uppercase eyebrow labels.
 
 There is no dark mode. The cream, butter, and olive palette is a light system.
 
