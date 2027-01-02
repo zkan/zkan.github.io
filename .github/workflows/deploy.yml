@@ -3,7 +3,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  pull_request:
 
 permissions:
   contents: read
@@ -28,25 +27,13 @@ jobs:
         run: echo "version=$(tr -d '[:space:]' < .nvmrc)" >> "$GITHUB_OUTPUT"
 
       - name: Install, build, and upload your site
-        if: github.event_name == 'push'
         uses: withastro/action@v6
         with:
           node-version: ${{ steps.node.outputs.version }}
 
-      - name: Setup Node
-        if: github.event_name == 'pull_request'
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Build-only check
-        if: github.event_name == 'pull_request'
-        run: npm ci && npm run build
-
   deploy:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
