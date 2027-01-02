@@ -3,9 +3,11 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CtaPanel from '../components/CtaPanel.astro';
 import PostList from '../components/PostList.astro';
+import TalkList from '../components/TalkList.astro';
 import portrait from '../assets/kan-ouivirach.jpg';
 import { BOOKING_MAILTO } from '../consts';
 import { getPublishedPosts } from '../lib/posts';
+import { getTalks } from '../lib/talks';
 
 const BRAG_DOCS_URL = 'https://zkan.github.io/brag-documents/';
 
@@ -95,6 +97,7 @@ const trackRecord: TrackYear[] = [
 ];
 
 const latestPosts = (await getPublishedPosts()).slice(0, 3);
+const talks = (await getTalks()).slice(0, 6);
 ---
 
 <Base description={description} showBanner>
@@ -185,6 +188,14 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
         Read the full brag docs <span aria-hidden="true">→</span>
       </a>
     </p>
+  </section>
+
+  <section class="section" id="talks" aria-labelledby="talks-title">
+    <header class="about-section-header">
+      <p class="label">TALKS</p>
+      <h2 id="talks-title">Talks</h2>
+    </header>
+    <TalkList talks={talks} />
   </section>
 
   <section class="section" id="writing" aria-labelledby="writing-title">

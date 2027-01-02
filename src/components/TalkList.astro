@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { Talk } from '../lib/talks';
+
+interface Props {
+  talks: Talk[];
+}
+
+const { talks } = Astro.props;
+---
+
+{
+  talks.length === 0 ? (
+    <p class="meta">No talks yet.</p>
+  ) : (
+    <ul class="talks-grid">
+      {talks.map((talk) => (
+        <li>
+          <article>
+            <a class="card talk-card" href={talk.data.url}>
+              <Image
+                class="talk-thumb"
+                src={talk.data.thumbnail}
+                alt={talk.data.title}
+                width={1280}
+                height={720}
+                loading="lazy"
+              />
+              <h3 class="talk-title">{talk.data.title}</h3>
+              <p class="talk-event">{talk.data.event}</p>
+            </a>
+          </article>
+        </li>
+      ))}
+    </ul>
+  )
+}

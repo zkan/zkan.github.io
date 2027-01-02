@@ -40,6 +40,23 @@ Write the post here.
 
 Keep post files directly in `src/content/posts` (no subfolders). The home page lists the three latest.
 
+## Add a talk
+
+Add a `.json` file under `src/content/talks`. Name it so it sorts in the order you want on the homepage (`01-…`, `02-…`, and so on). Save the thumbnail in `src/assets/talks/` and point `thumbnail` at that file.
+
+```json
+{
+  "title": "Talk title",
+  "event": "Event name",
+  "url": "https://www.youtube.com/watch?v=VIDEO_ID",
+  "youtubeId": "VIDEO_ID",
+  "thumbnail": "../../assets/talks/VIDEO_ID.jpg",
+  "lang": "en"
+}
+```
+
+`title`, `event`, `url`, `youtubeId`, and `thumbnail` are required. `date` and `lang` (`th` or `en`) are optional. The home page shows the first six talks in filename order.
+
 The three posts in the repo now are placeholders. Each one is marked with `TODO(placeholder)` and a visible TODO line. Replace them before launch. The booking link is also a placeholder (`mailto:hello@example.com`).
 
 ## Intentionally deferred

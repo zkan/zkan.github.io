@@ -16,4 +16,21 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+const talks = defineCollection({
+  loader: glob({
+    pattern: '*.json',
+    base: './src/content/talks',
+  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      event: z.string(),
+      url: z.url(),
+      youtubeId: z.string(),
+      thumbnail: image(),
+      date: z.coerce.date().optional(),
+      lang: z.enum(['th', 'en']).optional(),
+    }),
+});
+
+export const collections = { posts, talks };
