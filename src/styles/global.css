@@ -1,9 +1,9 @@
-@import "@fontsource/piazzolla/latin-500.css";
-@import "@fontsource/piazzolla/latin-500-italic.css";
-@import "@fontsource/piazzolla/latin-600.css";
-@import "@fontsource/dm-sans/latin-400.css";
-@import "@fontsource/dm-sans/latin-500.css";
-@import "@fontsource/dm-sans/latin-600.css";
+@import "@fontsource/ibm-plex-sans-thai/thai-400.css";
+@import "@fontsource/ibm-plex-sans-thai/thai-500.css";
+@import "@fontsource/ibm-plex-sans-thai/thai-600.css";
+@import "@fontsource/ibm-plex-sans-thai/latin-400.css";
+@import "@fontsource/ibm-plex-sans-thai/latin-500.css";
+@import "@fontsource/ibm-plex-sans-thai/latin-600.css";
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 
 /*
@@ -31,8 +31,8 @@
   --color-border-medium: rgb(38 40 31 / 20%);
   --color-border-accent: rgb(38 40 31 / 40%);
 
-  --font-display: "Piazzolla", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-  --font-body: "DM Sans", "Segoe UI", sans-serif;
+  --font-display: "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Thai", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --weight-regular: 400;
@@ -95,6 +95,7 @@
 
 html {
   background: var(--color-bg);
+  font-synthesis: none;
 }
 
 body {
