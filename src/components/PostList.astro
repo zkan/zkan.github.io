@@ -1,6 +1,6 @@
 ---
 import type { Post } from '../lib/posts';
-import { formatDate } from '../lib/posts';
+import { formatDate, postHref } from '../lib/posts';
 
 interface Props {
   posts: Post[];
@@ -14,19 +14,28 @@ const { posts } = Astro.props;
     <p class="meta">No posts yet.</p>
   ) : (
     <ol class="post-list">
-      {posts.map((post) => (
-        <li>
-          <a class="post-row" href={`/posts/${post.id}/`}>
-            <span class="post-title">
-              {post.data.title}
-              {post.data.draft ? ' (Draft)' : ''}
-            </span>
-            <time datetime={post.data.pubDate.toISOString()}>
-              {formatDate(post.data.pubDate)}
-            </time>
-          </a>
-        </li>
-      ))}
+      {posts.map((post) => {
+        const external = Boolean(post.data.url);
+        return (
+          <li>
+            <a
+              class="post-row"
+              href={postHref(post)}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+            >
+              <span class="post-title" lang={post.data.lang}>
+                {post.data.title}
+                {post.data.draft ? ' (Draft)' : ''}
+              </span>
+              <time datetime={post.data.pubDate.toISOString()}>
+                {formatDate(post.data.pubDate)}
+              </time>
+              {external && <span class="sr-only">(opens in a new tab)</span>}
+            </a>
+          </li>
+        );
+      })}
     </ol>
   )
 }
