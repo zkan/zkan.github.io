@@ -1,18 +1,186 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import portrait from '../assets/kan-ouivirach.jpg';
 import { BOOKING_MAILTO } from '../consts';
+
+const BRAG_DOCS_URL = 'https://zkan.github.io/brag-documents/';
 
 const description =
   'ODDS-TEAM. Data Product Developer. Passionate in software engineering, data engineering, and data science. ♥';
+
+type FocusArea = {
+  label: string;
+  title: string;
+  summary: string;
+};
+
+type TeachingRow = {
+  name: string;
+  summary: string;
+};
+
+type TrackYear = {
+  year: string;
+  outcome: string;
+  href: string;
+};
+
+const focusAreas: FocusArea[] = [
+  {
+    label: 'Software',
+    title: 'Software',
+    // TODO(placeholder): replace the software summary before launch.
+    summary: 'Placeholder: what I do in software engineering.',
+  },
+  {
+    label: 'Data',
+    title: 'Data',
+    // TODO(placeholder): replace the data summary before launch.
+    summary: 'Placeholder: what I do in data engineering.',
+  },
+  {
+    label: 'AI',
+    title: 'AI',
+    // TODO(placeholder): replace the AI summary before launch.
+    summary: 'Placeholder: what I do in AI and machine learning.',
+  },
+];
+
+const teaching: TeachingRow[] = [
+  {
+    name: 'Bootcamps',
+    // TODO(placeholder): replace the bootcamps summary before launch.
+    summary: 'Placeholder: bootcamp details to be confirmed.',
+  },
+  {
+    name: 'Workshops',
+    // TODO(placeholder): replace the workshops summary before launch.
+    summary: 'Placeholder: workshop details to be confirmed.',
+  },
+  {
+    name: 'Data Engineer Cafe',
+    // TODO(placeholder): replace the Data Engineer Cafe summary before launch.
+    summary: 'Placeholder: community details to be confirmed.',
+  },
+  {
+    name: 'Thai data engineering book',
+    // TODO(placeholder): replace the Thai data engineering book summary before launch.
+    summary: 'Placeholder: book details to be confirmed.',
+  },
+];
+
+const trackRecord: TrackYear[] = [
+  {
+    year: '2026',
+    // TODO(placeholder): replace the 2026 outcome before launch.
+    outcome: 'Placeholder outcome for 2026.',
+    href: `${BRAG_DOCS_URL}2026/`,
+  },
+  {
+    year: '2025',
+    // TODO(placeholder): replace the 2025 outcome before launch.
+    outcome: 'Placeholder outcome for 2025.',
+    href: `${BRAG_DOCS_URL}2025/`,
+  },
+  {
+    year: '2024',
+    // TODO(placeholder): replace the 2024 outcome before launch.
+    outcome: 'Placeholder outcome for 2024.',
+    href: `${BRAG_DOCS_URL}2024/`,
+  },
+];
 ---
 
 <Base title="About" description={description}>
-  <article class="section measure stack-lg">
-    <header class="page-header">
+  <section class="section about-hero" aria-labelledby="about-title">
+    <div class="about-hero-copy">
       <p class="label">About</p>
-      <h1>About</h1>
+      <h1 id="about-title">Kan Ouivirach</h1>
+      <p class="lede">{description}</p>
+      <!-- TODO(placeholder): replace the about intro before launch. -->
+      <p>
+        Placeholder: a longer intro paragraph about teaching, building data
+        products, and who I help. Copy to be confirmed by Kan.
+      </p>
+      <div class="about-hero-actions">
+        <a class="button button-primary" href={BOOKING_MAILTO}>Work with me</a>
+        <a class="button button-ghost" href={BRAG_DOCS_URL}>
+          Read the brag docs <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+    <Image
+      class="about-photo"
+      src={portrait}
+      alt="Kan Ouivirach, smiling, wearing glasses and a red shirt"
+      width={512}
+      height={512}
+      loading="eager"
+    />
+  </section>
+
+  <section class="section" aria-labelledby="focus-title">
+    <header class="about-section-header">
+      <p class="label">Focus areas</p>
+      <!-- TODO(placeholder): replace the focus areas title before launch. -->
+      <h2 id="focus-title">Software, Data and AI — placeholder section title</h2>
     </header>
-    <p class="lede">{description}</p>
-    <a class="button button-primary" href={BOOKING_MAILTO}>Work with me</a>
-  </article>
+    <div class="grid-3">
+      {
+        focusAreas.map((area) => (
+          <article class="card">
+            <p class="label">{area.label}</p>
+            <h3>{area.title}</h3>
+            <p class="about-card-summary">{area.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="teaching-title">
+    <header class="about-section-header">
+      <p class="label">Teaching & community</p>
+      <!-- TODO(placeholder): replace the teaching section title before launch. -->
+      <h2 id="teaching-title">Placeholder section title</h2>
+    </header>
+    <ul class="about-rows">
+      {
+        teaching.map((item) => (
+          <li class="about-row">
+            <h3>{item.name}</h3>
+            <p>{item.summary}</p>
+            <span class="about-row-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="track-title">
+    <header class="about-section-header">
+      <h2 id="track-title" class="label">Track record</h2>
+    </header>
+    <ul class="about-rows">
+      {
+        trackRecord.map((item) => (
+          <li class="about-row about-row-year">
+            <h3>{item.year}</h3>
+            <p>{item.outcome}</p>
+            <a class="about-text-link" href={item.href}>
+              Read the year <span aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="about-brag-link">
+      <a class="about-text-link" href={BRAG_DOCS_URL}>
+        Read the full brag docs <span aria-hidden="true">→</span>
+      </a>
+    </p>
+  </section>
 </Base>
