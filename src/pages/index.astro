@@ -1,135 +1,201 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CtaPanel from '../components/CtaPanel.astro';
 import PostList from '../components/PostList.astro';
+import portrait from '../assets/kan-ouivirach.jpg';
 import { BOOKING_MAILTO } from '../consts';
 import { getPublishedPosts } from '../lib/posts';
 
-const latestPosts = (await getPublishedPosts()).slice(0, 3);
+const BRAG_DOCS_URL = 'https://zkan.github.io/brag-documents/';
 
-const ways = [
+const description =
+  'ODDS-TEAM. Data Product Developer. Passionate in software engineering, data engineering, and data science. ♥';
+
+type FocusArea = {
+  label: string;
+  title: string;
+  summary: string;
+};
+
+type TeachingRow = {
+  name: string;
+  summary: string;
+};
+
+type TrackYear = {
+  year: string;
+  outcome: string;
+  href: string;
+};
+
+const focusAreas: FocusArea[] = [
   {
     label: 'Software',
-    // TODO(placeholder): replace the software offer before launch.
-    title: 'Your software offer here',
-    // TODO(placeholder): replace the software points before launch.
-    points: ['Your outcome here', 'Your second point here'],
-    // TODO(placeholder): replace who this is for before launch.
-    bestFor: 'Your audience here',
+    title: 'Software',
+    // TODO(placeholder): replace the software summary before launch.
+    summary: 'Placeholder: what I do in software engineering.',
   },
   {
     label: 'Data',
-    // TODO(placeholder): replace the data offer before launch.
-    title: 'Your data offer here',
-    // TODO(placeholder): replace the data points before launch.
-    points: ['Your outcome here', 'Your second point here'],
-    // TODO(placeholder): replace who this is for before launch.
-    bestFor: 'Your audience here',
+    title: 'Data',
+    // TODO(placeholder): replace the data summary before launch.
+    summary: 'Placeholder: what I do in data engineering.',
   },
   {
     label: 'AI',
-    // TODO(placeholder): replace the AI offer before launch.
-    title: 'Your AI offer here',
-    // TODO(placeholder): replace the AI points before launch.
-    points: ['Your outcome here', 'Your second point here'],
-    // TODO(placeholder): replace who this is for before launch.
-    bestFor: 'Your audience here',
+    title: 'AI',
+    // TODO(placeholder): replace the AI summary before launch.
+    summary: 'Placeholder: what I do in AI and machine learning.',
   },
 ];
 
-const work = [
+const teaching: TeachingRow[] = [
   {
-    // TODO(placeholder): replace this project before launch. No client name, result, or link yet.
-    name: 'Your project name here',
-    description: 'Your project description here',
-    year: 'Year',
+    name: 'Bootcamps',
+    // TODO(placeholder): replace the bootcamps summary before launch.
+    summary: 'Placeholder: bootcamp details to be confirmed.',
   },
   {
-    // TODO(placeholder): replace this project before launch. No client name, result, or link yet.
-    name: 'Your second project here',
-    description: 'Your project description here',
-    year: 'Year',
+    name: 'Workshops',
+    // TODO(placeholder): replace the workshops summary before launch.
+    summary: 'Placeholder: workshop details to be confirmed.',
   },
   {
-    // TODO(placeholder): replace this project before launch. No client name, result, or link yet.
-    name: 'Your third project here',
-    description: 'Your project description here',
-    year: 'Year',
+    name: 'Data Engineer Cafe',
+    // TODO(placeholder): replace the Data Engineer Cafe summary before launch.
+    summary: 'Placeholder: community details to be confirmed.',
+  },
+  {
+    name: 'Thai data engineering book',
+    // TODO(placeholder): replace the Thai data engineering book summary before launch.
+    summary: 'Placeholder: book details to be confirmed.',
   },
 ];
+
+const trackRecord: TrackYear[] = [
+  {
+    year: '2026',
+    // TODO(placeholder): replace the 2026 outcome before launch.
+    outcome: 'Placeholder outcome for 2026.',
+    href: `${BRAG_DOCS_URL}2026/`,
+  },
+  {
+    year: '2025',
+    // TODO(placeholder): replace the 2025 outcome before launch.
+    outcome: 'Placeholder outcome for 2025.',
+    href: `${BRAG_DOCS_URL}2025/`,
+  },
+  {
+    year: '2024',
+    // TODO(placeholder): replace the 2024 outcome before launch.
+    outcome: 'Placeholder outcome for 2024.',
+    href: `${BRAG_DOCS_URL}2024/`,
+  },
+];
+
+const latestPosts = (await getPublishedPosts()).slice(0, 3);
 ---
 
-<Base showBanner>
-  <section class="hero section" aria-labelledby="hero-title">
-    <!-- TODO(placeholder): replace the eyebrow before launch. -->
-    <p class="label">Your eyebrow here</p>
-    <h1 id="hero-title">
-      <!-- TODO(placeholder): replace the headline. Keep one word italic on the butter marker. -->
-      Your headline with one <em>emphasis</em> word
-    </h1>
-    <!-- TODO(placeholder): replace the subline before launch. -->
-    <p class="lede">Your outcome here</p>
-    <a class="button button-primary" href={BOOKING_MAILTO}>Book a call</a>
+<Base description={description} showBanner>
+  <section class="section about-hero" aria-labelledby="about-title">
+    <div class="about-hero-copy">
+      <h1 id="about-title">Kan Ouivirach</h1>
+      <p class="lede">{description}</p>
+      <!-- TODO(placeholder): replace the about intro before launch. -->
+      <p>
+        Placeholder: a longer intro paragraph about teaching, building data
+        products, and who I help. Copy to be confirmed by Kan.
+      </p>
+      <div class="about-hero-actions">
+        <a class="button button-primary" href={BOOKING_MAILTO}>Work with me</a>
+        <a class="button button-ghost" href={BRAG_DOCS_URL}>
+          Read the brag docs <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+    <Image
+      class="about-photo"
+      src={portrait}
+      alt="Kan Ouivirach, smiling, wearing glasses and a red shirt"
+      width={512}
+      height={512}
+      loading="eager"
+    />
   </section>
 
-  <section class="section" id="practice" aria-labelledby="practice-title">
-    <h2 id="practice-title" class="section-title">Three ways to work with me</h2>
+  <section class="section" id="work" aria-labelledby="focus-title">
+    <header class="about-section-header">
+      <p class="label">Focus areas</p>
+      <!-- TODO(placeholder): replace the focus areas title before launch. -->
+      <h2 id="focus-title">Software, Data and AI — placeholder section title</h2>
+    </header>
     <div class="grid-3">
       {
-        ways.map((way) => (
+        focusAreas.map((area) => (
           <article class="card">
-            <p class="label">{way.label}</p>
-            <h3>{way.title}</h3>
-            <ul class="card-points">
-              {way.points.map((point) => (
-                <li>{point}</li>
-              ))}
-            </ul>
-            <p class="best-for">
-              <span class="best-for-label">Best for</span> {way.bestFor}
-            </p>
-            <!-- TODO(placeholder): point Learn more at a real service page. -->
-            <a class="button button-ghost" href="/about/">
-              Learn more <span aria-hidden="true">→</span>
+            <p class="label">{area.label}</p>
+            <h3>{area.title}</h3>
+            <p class="about-card-summary">{area.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="teaching-title">
+    <header class="about-section-header">
+      <p class="label">Teaching & community</p>
+      <!-- TODO(placeholder): replace the teaching section title before launch. -->
+      <h2 id="teaching-title">Placeholder section title</h2>
+    </header>
+    <ul class="about-rows">
+      {
+        teaching.map((item) => (
+          <li class="about-row">
+            <h3>{item.name}</h3>
+            <p>{item.summary}</p>
+            <span class="about-row-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="track-title">
+    <header class="about-section-header">
+      <h2 id="track-title" class="label">Track record</h2>
+    </header>
+    <ul class="about-rows">
+      {
+        trackRecord.map((item) => (
+          <li class="about-row about-row-year">
+            <h3>{item.year}</h3>
+            <p>{item.outcome}</p>
+            <a class="about-text-link" href={item.href}>
+              Read the year <span aria-hidden="true">→</span>
             </a>
-          </article>
+          </li>
         ))
       }
-    </div>
-  </section>
-
-  <section class="section" id="work" aria-labelledby="work-title">
-    <h2 id="work-title" class="section-title">Selected work</h2>
-    <div class="grid-3">
-      {
-        work.map((project) => (
-          <article class="card">
-            <div class="work-kicker">
-              <span class="label">{project.year}</span>
-              <span class="work-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </div>
-            <h3>{project.name}</h3>
-            <p class="work-description">{project.description}</p>
-          </article>
-        ))
-      }
-    </div>
+    </ul>
+    <p class="about-brag-link">
+      <a class="about-text-link" href={BRAG_DOCS_URL}>
+        Read the full brag docs <span aria-hidden="true">→</span>
+      </a>
+    </p>
   </section>
 
   <section class="section" id="writing" aria-labelledby="writing-title">
-    <h2 id="writing-title" class="section-title">Writing</h2>
+    <h2 id="writing-title" class="section-title">Latest writing</h2>
     <PostList posts={latestPosts} />
-  </section>
-
-  <section class="section" aria-labelledby="about-title">
-    <div class="measure stack">
-      <h2 id="about-title" class="label">About</h2>
-      <p class="lede">
-        ODDS-TEAM. Data Product Developer. Passionate in software engineering, data engineering, and data science. ♥
-      </p>
-    </div>
+    <p class="about-brag-link">
+      <a class="about-text-link" href="/posts/">
+        All posts <span aria-hidden="true">→</span>
+      </a>
+    </p>
   </section>
 
   <CtaPanel />
