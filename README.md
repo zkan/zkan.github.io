@@ -60,8 +60,6 @@ Add a `.json` file under `src/content/talks`. Name it so it sorts in the order y
 
 `title`, `event`, `url`, `youtubeId`, and `thumbnail` are required. `date` and `lang` (`th` or `en`) are optional. The home page shows the first six talks in filename order.
 
-The booking link is a placeholder (`mailto:hello@example.com`).
-
 ## Intentionally deferred
 
 Two parts of the design are not in this version, until the real inputs exist:

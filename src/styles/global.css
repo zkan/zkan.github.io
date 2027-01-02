@@ -281,30 +281,6 @@ svg {
   color: var(--color-accent);
 }
 
-.banner {
-  background: var(--color-highlight);
-  color: var(--color-text);
-}
-
-.banner-line {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: var(--space-8) var(--space-16);
-  padding-block: var(--space-16);
-  font-size: var(--text-label-size);
-  line-height: var(--text-label-line);
-  font-weight: var(--weight-medium);
-}
-
-.banner-line a {
-  color: var(--color-accent);
-  font-weight: var(--weight-semibold);
-  text-decoration: none;
-}
-
-.banner-line a:hover,
 .link-list a:hover,
 .back-link a:hover,
 .prose a:hover {

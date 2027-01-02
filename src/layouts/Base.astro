@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import Banner from '../components/Banner.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { SITE_DESCRIPTION, SITE_NAME } from '../consts';
@@ -10,7 +9,6 @@ interface Props {
   description?: string;
   ogType?: 'website' | 'article';
   pubDate?: Date;
-  showBanner?: boolean;
 }
 
 const {
@@ -18,7 +16,6 @@ const {
   description = SITE_DESCRIPTION,
   ogType = 'website',
   pubDate,
-  showBanner = false,
 } = Astro.props;
 
 const pageTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
@@ -61,7 +58,6 @@ const canonical = Astro.site
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
-    {showBanner && <Banner />}
     <SiteHeader />
     <main id="content" class="wrap site-main">
       <slot />
