@@ -659,9 +659,15 @@ svg {
 
 .site-footer {
   margin-top: var(--space-64);
-  padding-block: var(--space-64) var(--space-32);
+  padding-block: var(--space-48) var(--space-32);
   background: var(--color-elevated);
   border-top: var(--border-width) solid var(--color-border-hairline);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
 }
 
 .footer-grid {
@@ -672,6 +678,10 @@ svg {
 .footer-identity {
   align-items: flex-start;
   gap: var(--space-16);
+}
+
+.footer-column {
+  min-width: 0;
 }
 
 .footer-tagline {
@@ -692,8 +702,29 @@ svg {
   font-weight: var(--weight-medium);
 }
 
+.footer-elsewhere .label {
+  color: var(--color-text-muted);
+}
+
+.footer-elsewhere .link-list a {
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color 150ms;
+}
+
+.footer-elsewhere .link-list a:hover,
+.footer-elsewhere .link-list a:focus {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.footer-elsewhere .link-list a:focus-visible {
+  outline: var(--outline-width) solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 .copyright {
-  margin-top: var(--space-48);
   padding-top: var(--space-24);
   border-top: var(--border-width) solid var(--color-border-hairline);
   color: var(--color-text-muted);
@@ -811,6 +842,10 @@ svg {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  .footer-elsewhere .link-list a {
+    transition: none;
+  }
 }
 
 @media (min-width: 960px) {
@@ -893,7 +928,7 @@ svg {
   }
 
   .footer-grid {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 180px 180px 180px;
     gap: var(--space-48);
   }
 }
