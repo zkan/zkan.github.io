@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -22,6 +23,7 @@
     "astro": "^7.4.2"
   },
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

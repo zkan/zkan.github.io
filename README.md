@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Open <http://localhost:4321>. `npm run build` writes the static site to `dist/`.
+Open <http://localhost:4321>. `npm run check` type-checks the project. `npm run build` writes the static site to `dist/`.
 
 ## Add a post
 
@@ -51,7 +51,7 @@ Two parts of the design are not in this version, until the real inputs exist:
 
 ## Deploy
 
-Pushes to `main` build the site with the official [Astro GitHub Action](https://github.com/withastro/action) and deploy that build to GitHub Pages with `actions/deploy-pages`. Pull requests run a build-only check and do not deploy. Both builds use the Node version in `.nvmrc`.
+Pushes to `main` build the site with the official [Astro GitHub Action](https://github.com/withastro/action) and deploy that build to GitHub Pages with `actions/deploy-pages`. Pull requests run `astro check` and `astro build` and do not deploy. Both use the Node version in `.nvmrc`.
 
 The feed is at `/rss.xml`. The sitemap is at `/sitemap-index.xml`.
 
