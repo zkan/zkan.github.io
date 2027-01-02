@@ -31,12 +31,15 @@ pubDate: 2026-10-27
 tags:
   - optional
 draft: false
+lang: en
 ---
 
 Write the post here.
 ```
 
-`title`, `description`, and `pubDate` are required. `tags` and `draft` are optional. Set `draft: true` to hide a post from the production build, the post index, and the RSS feed. Drafts still appear while the dev server is running.
+`title` and `pubDate` are required. `description`, `tags`, `draft`, `url`, and `lang` (`th` or `en`) are optional. Set `draft: true` to hide a post from the production build, the post index, and the RSS feed. Drafts still appear while the dev server is running.
+
+Set `url` when the post lives elsewhere, such as Medium. Those entries need no body. The writing lists and the RSS feed link to that URL, and the site does not generate a `/posts/<slug>/` page.
 
 Keep post files directly in `src/content/posts` (no subfolders). The home page lists the three latest.
 
@@ -56,8 +59,6 @@ Add a `.json` file under `src/content/talks`. Name it so it sorts in the order y
 ```
 
 `title`, `event`, `url`, `youtubeId`, and `thumbnail` are required. `date` and `lang` (`th` or `en`) are optional. The home page shows the first six talks in filename order.
-
-The three posts in the repo now are placeholders. Each one is marked with `TODO(placeholder)` and a visible TODO line. Replace them before launch.
 
 ## Intentionally deferred
 

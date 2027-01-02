@@ -9,8 +9,10 @@ const posts = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
-    description: z.string(),
+    description: z.string().optional(),
     pubDate: z.coerce.date(),
+    url: z.url().optional(),
+    lang: z.enum(['th', 'en']).optional(),
     tags: z.array(z.string()).optional(),
     draft: z.boolean().optional(),
   }),
