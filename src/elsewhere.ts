@@ -10,5 +10,4 @@ export const elsewhereLinks: readonly ElsewhereLink[] = [
   { label: 'Medium', href: 'https://zkan.medium.com/' },
   { label: 'Substack', href: 'https://kanouivirach.substack.com/' },
   { label: 'HEY World', href: 'https://world.hey.com/zkan' },
-  { label: 'RSS', href: '/rss.xml' },
 ];

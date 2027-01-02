@@ -45,14 +45,11 @@ const visit = [
       </div>
       <nav class="footer-column footer-elsewhere" aria-labelledby="footer-elsewhere">
         <p class="label" id="footer-elsewhere">Elsewhere</p>
-        <ul class="elsewhere-list">
+        <ul class="link-list">
           {
             elsewhereLinks.map((item) => (
               <li>
-                <a
-                  href={item.href}
-                  rel={item.href.startsWith('http') ? 'me noopener' : undefined}
-                >
+                <a href={item.href} rel="me noopener">
                   {item.label}
                 </a>
               </li>
