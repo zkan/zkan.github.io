@@ -1,7 +1,7 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { SITE_DESCRIPTION, SITE_NAME } from '../consts';
-import { getPublishedPosts } from '../lib/posts';
+import { getPublishedPosts, postHref } from '../lib/posts';
 
 export async function GET(context: APIContext) {
   if (!context.site) {
@@ -19,7 +19,7 @@ export async function GET(context: APIContext) {
       description: post.data.description,
       pubDate: post.data.pubDate,
       categories: post.data.tags,
-      link: `/posts/${post.id}/`,
+      link: postHref(post),
     })),
   });
 }

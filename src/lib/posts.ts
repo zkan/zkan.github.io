@@ -22,3 +22,7 @@ export function formatDate(date: Date): string {
     timeZone: 'UTC',
   }).format(date);
 }
+
+export function postHref(post: Post): string {
+  return post.data.url ?? `/posts/${post.id}/`;
+}
