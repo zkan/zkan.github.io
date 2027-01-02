@@ -17,7 +17,12 @@ const { talks } = Astro.props;
       {talks.map((talk) => (
         <li>
           <article>
-            <a class="card talk-card" href={talk.data.url}>
+            <a
+              class="card talk-card"
+              href={talk.data.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Image
                 class="talk-thumb"
                 src={talk.data.thumbnail}
@@ -28,6 +33,7 @@ const { talks } = Astro.props;
               />
               <h3 class="talk-title">{talk.data.title}</h3>
               <p class="talk-event">{talk.data.event}</p>
+              <span class="sr-only">(opens in a new tab)</span>
             </a>
           </article>
         </li>
