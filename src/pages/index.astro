@@ -35,63 +35,63 @@ const focusAreas: FocusArea[] = [
   {
     label: 'Software',
     title: 'Software',
-    // TODO(placeholder): replace the software summary before launch.
-    summary: 'Placeholder: what I do in software engineering.',
+    summary:
+      'I design and redesign software architecture, using the C4 model to connect business needs with application design. I also help teams adopt better ways of working through code reviews, testing, and practices such as Scrum, Kanban, and Team Topologies.',
   },
   {
     label: 'Data',
     title: 'Data',
-    // TODO(placeholder): replace the data summary before launch.
-    summary: 'Placeholder: what I do in data engineering.',
+    summary:
+      'I design and build data architectures that grow with the organization, working with both business and development teams to agree on how the data should be used.',
   },
   {
     label: 'AI',
     title: 'AI',
-    // TODO(placeholder): replace the AI summary before launch.
-    summary: 'Placeholder: what I do in AI and machine learning.',
+    summary:
+      'I design machine learning and AI architectures, including platforms for agentic AI. I also worked on an AI-assisted video review platform that helps reviewers focus on suspected fraud.',
   },
 ];
 
 const teaching: TeachingRow[] = [
   {
     name: 'Bootcamps',
-    // TODO(placeholder): replace the bootcamps summary before launch.
-    summary: 'Placeholder: bootcamp details to be confirmed.',
+    summary:
+      'I launched a Data Engineering Bootcamp with Skooldio in 2023 and have taught cohorts through 2026, giving learners practical experience with data engineering.',
   },
   {
     name: 'Workshops',
-    // TODO(placeholder): replace the workshops summary before launch.
-    summary: 'Placeholder: workshop details to be confirmed.',
+    summary:
+      'Hands-on workshops on data pipelines, analytics engineering, software architecture, and machine learning in production, for companies, universities, and open source communities.',
   },
   {
     name: 'Data Engineer Cafe',
-    // TODO(placeholder): replace the Data Engineer Cafe summary before launch.
-    summary: 'Placeholder: community details to be confirmed.',
+    summary:
+      'A space for people to build a data engineering center of excellence together, with a discussion forum and a podcast that I launched in 2021.',
   },
   {
     name: 'Thai data engineering book',
-    // TODO(placeholder): replace the Thai data engineering book summary before launch.
-    summary: 'Placeholder: book details to be confirmed.',
+    summary:
+      'The Data Engineering Book is a Thai-language book for Thai data engineers and readers from other fields. Everyone is welcome to contribute on GitHub.',
   },
 ];
 
 const trackRecord: TrackYear[] = [
   {
     year: '2026',
-    // TODO(placeholder): replace the 2026 outcome before launch.
-    outcome: 'Placeholder outcome for 2026.',
+    outcome:
+      'Started designing a common business service platform and an ML, AI, and agentic AI platform. Taught data pipelines at Dhurakij Pundit University and ran an Apache Airflow contributor workshop at FOSSASIA Summit.',
     href: `${BRAG_DOCS_URL}2026/`,
   },
   {
     year: '2025',
-    // TODO(placeholder): replace the 2025 outcome before launch.
-    outcome: 'Placeholder outcome for 2025.',
+    outcome:
+      'Helped design and develop an internal system for Thai health information standards, worked with journalists on an investigative data project, and added a Thai interface translation to Apache Airflow.',
     href: `${BRAG_DOCS_URL}2025/`,
   },
   {
     year: '2024',
-    // TODO(placeholder): replace the 2024 outcome before launch.
-    outcome: 'Placeholder outcome for 2024.',
+    outcome:
+      'Introduced the C4 model and began redesigning software and data architecture. Taught two Skooldio Data Engineering Bootcamps and graduate data courses at Dhurakij Pundit University and Srinakharinwirot University.',
     href: `${BRAG_DOCS_URL}2024/`,
   },
 ];
@@ -100,7 +100,7 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
 const talks = (await getTalks()).slice(0, 6);
 ---
 
-<Base description={description} showBanner>
+<Base description={description}>
   <section class="section about-hero" aria-labelledby="about-title">
     <div class="about-hero-copy">
       <p class="label">SOFTWARE · DATA · AI</p>
@@ -129,8 +129,7 @@ const talks = (await getTalks()).slice(0, 6);
   <section class="section" id="work" aria-labelledby="focus-title">
     <header class="about-section-header">
       <p class="label">Focus areas</p>
-      <!-- TODO(placeholder): replace the focus areas title before launch. -->
-      <h2 id="focus-title">Software, Data and AI — placeholder section title</h2>
+      <h2 id="focus-title">What I work on</h2>
     </header>
     <div class="grid-3">
       {
@@ -148,8 +147,7 @@ const talks = (await getTalks()).slice(0, 6);
   <section class="section" aria-labelledby="teaching-title">
     <header class="about-section-header">
       <p class="label">Teaching & community</p>
-      <!-- TODO(placeholder): replace the teaching section title before launch. -->
-      <h2 id="teaching-title">Placeholder section title</h2>
+      <h2 id="teaching-title">Learning by doing, together</h2>
     </header>
     <ul class="about-rows">
       {
