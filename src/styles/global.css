@@ -731,14 +731,14 @@ svg {
 }
 
 .about-photo {
-  display: grid;
-  place-items: center;
-  width: min(100%, 20rem);
+  display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 1;
+  object-fit: cover;
   background: var(--color-placeholder);
   border: var(--border-width) solid var(--color-border-hairline);
   border-radius: var(--radius-16);
-  color: var(--color-text-muted);
 }
 
 .about-section-header {
@@ -870,6 +870,7 @@ svg {
 
   .about-photo {
     width: 100%;
+    max-width: 22rem;
     justify-self: end;
   }
 

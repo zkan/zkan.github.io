@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import portrait from '../assets/kan-ouivirach.jpg';
 import { BOOKING_MAILTO } from '../consts';
 
 const BRAG_DOCS_URL = 'https://zkan.github.io/brag-documents/';
@@ -108,14 +110,14 @@ const trackRecord: TrackYear[] = [
         </a>
       </div>
     </div>
-    <!-- TODO(placeholder): add the about photo before launch. -->
-    <div
+    <Image
       class="about-photo"
-      role="img"
-      aria-label="Photo placeholder. A portrait of Kan Ouivirach will be added here."
-    >
-      <p>Photo placeholder</p>
-    </div>
+      src={portrait}
+      alt="Kan Ouivirach, smiling, wearing glasses and a red shirt"
+      width={512}
+      height={512}
+      loading="eager"
+    />
   </section>
 
   <section class="section" aria-labelledby="focus-title">
